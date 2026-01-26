@@ -1,0 +1,18 @@
+- name: "Samintha Kaveesh"
+  pixel_name: "SAMINTHA kaveesh"
+  title: "Senior Software Engineer"
+  subtitle: "Open to new opportunities"
+  experience: "~7 Years Experience"
+  scroll_chip: "Scroll to see experience"
+  description: "I’m a Senior Software Engineer with nearly seven years of experience building scalable microservices using Java and Spring Boot. I focus on designing reliable systems that handle real-world complexity.
+                <br /> I’m currently exploring other ecosystems such as Go, C#, .NET, Swift, and Rust to broaden my perspective, with a strong interest in strengthening my architectural thinking and distributed system design at scale."
+  location: "Auckland, New Zealand"
+  footer: "Designed & Developed by Samintha Kaveesh"
+  skills:
+    - Java
+    - Spring Boot
+    - Kafka
+    - AWS
+  ctas:
+    - label: "Download Resume"
+      href: "/assets/resume/Resume_Samintha_Kaveesh_Senior_Software_Eng.pdf"
