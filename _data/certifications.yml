@@ -1,0 +1,14 @@
+- name: "AWS Certified Solutions Architect – Associate"
+  issuer: "Amazon Web Services"
+  year: "2021-2024"
+  details: 
+    - "Architecture patterns, cost optimization, and secure cloud foundations."
+    - "Validation: LGKL7S4JLFQ4Q1KH"
+
+- name: "Advanced React"
+  issuer: "Meta"
+  year: "May 2024"
+  details:
+    - "Advanced React concepts and patterns."
+    - "Credential ID: MFRWNH8E7SFP"
+

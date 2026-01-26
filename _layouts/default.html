@@ -1,0 +1,262 @@
+{% assign hero = site.data.summary | first %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ hero.title | default: hero.name }} | {{ hero.name }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" integrity="sha512-SfTiTlX6kk+qitfevl/7dGd0KZ6n3s0p1lUTvynE7T4S3csqejSOwBWG9NIpi0fV4zYUuqlN9VInw5r9Xrz+Ug==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon/favicon.png' | relative_url }}">
+  <script src="https://kit.fontawesome.com/0aa59fd49a.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-bar">
+      
+      <div class="site-meta">
+        <div class="logo-mark" aria-hidden="true"></div>
+        <span class="eyebrow">Portfolio</span>
+      </div>
+      
+      <div class="socials" aria-label="Social links">
+        <a href="https://www.linkedin.com/in/skaveesh/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+          <i class="fa fa-linkedin"></i>
+        </a>
+        <a href="https://stackoverflow.com/users/5410830/samintha-kaveesh" target="_blank" rel="noopener" class="social-icon" aria-label="Stack Overflow">
+          <i class="fa fa-stack-overflow"></i>
+        </a>
+        <a href="https://www.github.com/skaveesh" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+          <i class="fa fa-github"></i>
+        </a>
+        <a href="https://skaveesh.medium.com" target="_blank" rel="noopener" class="social-icon" aria-label="Email">
+          <i class="fa fa-medium"></i>
+        </a>
+        <a href="mailto:skaveesh@gmail.com?subject=Hello" target="_blank" rel="noopener" class="social-icon" aria-label="Email">
+          <i class="fa-solid fa-at"></i>
+        </a>
+      </div>
+      <div class="pill pill--ghost">{{ hero.location }}</div>
+    </header>
+
+    <div class="floating-chip" id="experience-chip" aria-live="polite">
+      <span class="floating-chip__dot" aria-hidden="true"></span>
+      <span>{{ hero.scroll_chip }}</span>
+    </div>
+
+    <main class="hero" id="work">
+      <div class="hero__text">
+        <p class="eyebrow">{{ hero.experience }}</p>
+        <h1>{{ hero.title }}</h1>
+        <p class="tagline">{{ hero.subtitle }}</p>
+        <div class="cta-row">
+          {% for action in hero.ctas %}
+            <a class="btn-orange" href="{{ action.href | relative_url }}" target="_blank">{{ action.label }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="hero__profile">
+        <div class="profile-circle">
+          <img src="{{ '/assets/images/profile.png' | relative_url }}" alt="{{ hero.name | default: site.title }}">
+        </div>
+      </div>
+    </main>
+
+    <main class="hero2" id="work">
+      <div class="pixel-name">{{ hero.pixel_name | default: site.title }}</div>
+
+      <div class="hero__stats">
+        <div class="stat">
+          <h3>{{ hero.experience }}</h3>
+          <p style="text-align: justify;">{{ hero.description }}</p>
+        </div>
+        <div class="stat stat--skills">
+          {% for skill in hero.skills %}
+            <span class="pill">{{ skill }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </main>
+
+    {% if site.data.work %}
+    <section class="section work" id="work-section">
+      <div class="section__header">
+        <p class="eyebrow">Experience</p>
+        <h2>Work</h2>
+      </div>
+      <div class="work__list">
+        {% for item in site.data.work %}
+          <article class="work__item">
+            <div class="work__top">
+              <span class="work__role">{{ item.role }}</span>
+              <span class="work__time">{{ item.timeframe }}</span>
+            </div>
+            <div class="work__meta">
+              <i class="fa-regular fa-building"></i><span class="work__company">{{ item.company }}</span>
+              {% if item.location %}<span class="work__location">{{ item.location }}</span>{% endif %}
+            </div>
+            <div class="work__details is-collapsed">
+              {% if item.summary %}<p class="work__summary">{{ item.summary }}</p>{% endif %}
+              {% if item.highlights %}
+                <ul class="work__highlights">
+                  {% for bullet in item.highlights %}
+                    <li>{{ bullet }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+            <button class="work__toggle btn__spacing" type="button">See more...</button>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if site.data.certifications %}
+    <section class="section certifications" id="certifications">
+      <div class="section__header">
+        <p class="eyebrow">Credentials</p>
+        <h2>Certifications</h2>
+      </div>
+      <div class="cert__list">
+        {% for item in site.data.certifications %}
+          <article class="cert__item">
+            <div class="cert__top">
+              <span class="cert__name">{{ item.name }}</span>
+              <span class="cert__year">{{ item.year }}</span>
+            </div>
+            <div class="cert__issuer">{{ item.issuer }}</div>
+            {% if item.details %}
+              <ul class="cert__details">
+                {% for detail in item.details %}
+                  <li>{{ detail }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if site.data.projects %}
+    <section class="section projects" id="projects">
+      <div class="section__header">
+        <p class="eyebrow">Selected Work</p>
+        <h2>Projects</h2>
+      </div>
+      <div class="project__list">
+        {% for item in site.data.projects %}
+          <article class="project__item">
+            <div class="project__top">
+              <span class="project__name">{{ item.name }}</span>
+              {% if item.year %}<span class="project__year">{{ item.year }}</span>{% endif %}
+              {% if item.link %}
+              <a class="btn-orange-icon btn__spacing" href="{{ item.link }}" target="_blank" rel="noopener" title="Visit project"><i class="fa-solid fa-square-arrow-up-right"></i></a>
+              {% endif %}
+            </div>
+            {% if item.stack %}<div class="project__stack">{{ item.stack }}</div>{% endif %}
+            {% if item.description %}<p class="project__desc" style="font-style: italic;">{{ item.description }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if site.data.education %}
+    <section class="section education" id="education">
+      <div class="section__header">
+        <p class="eyebrow">Tertiary</p>
+        <h2>Education</h2>
+      </div>
+      <div class="education__list">
+        {% for item in site.data.education %}
+          <article class="education__item">
+            <div class="education__top">
+              <span class="education__program">{{ item.program }}</span>
+              <span class="education__year">{{ item.year }}</span>
+            </div>
+            <div class="education__school">{{ item.school }}</div>
+            <p class="education__focus">{{ item.focus }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if site.data.skill %}
+    <section class="section skills" id="technical-skills">
+      <div class="section__header">
+        <p class="eyebrow">Capabilities</p>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skill__list">
+        {% for group in site.data.skill %}
+          <article class="skill__item">
+            <div class="skill__top">
+              <span class="skill__name">{{ group.category }}</span>
+            </div>
+            <ul class="skill__items">
+              {% for skill in group.items %}
+                <li>{{ skill }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    
+    {{ content }}
+    <footer class="site-footer">
+      <hr>
+      <p>{{ hero.footer }} &copy; {{ 'now' | date: '%Y' }}</p>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const chip = document.getElementById('experience-chip');
+      if (!chip) return;
+
+      const hideChip = () => {
+        chip.classList.add('is-hidden');
+        window.removeEventListener('scroll', onScroll);
+      };
+
+      const onScroll = () => {
+        if (window.scrollY > 12) hideChip();
+      };
+
+      // Hide if already scrolled on load (e.g., anchor links or reloads)
+      if (window.scrollY > 12) hideChip();
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+
+    (() => {
+      const items = document.querySelectorAll('.work__item');
+      items.forEach((item) => {
+        const details = item.querySelector('.work__details');
+        const toggle = item.querySelector('.work__toggle');
+        if (!details || !toggle) return;
+
+        const setState = (expanded) => {
+          details.classList.toggle('is-collapsed', !expanded);
+          toggle.textContent = expanded ? 'See less' : 'See more...';
+          toggle.setAttribute('aria-expanded', expanded);
+        };
+
+        setState(false);
+
+        toggle.addEventListener('click', () => {
+          const isCollapsed = details.classList.contains('is-collapsed');
+          setState(isCollapsed);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
