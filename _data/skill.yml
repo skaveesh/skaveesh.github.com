@@ -6,11 +6,12 @@
     - "Event Driven Architecture"
     - "RESTful Web Services"
     - "Hibernate, JPA"
+    - "TypeScript"
     - "JavaScript"
     - "React"
 - category: "Security & Quality"
   items:
-    - "OpenID Connect"
+    - "OIDC, OAuth2.0"
     - "RedHat SSO"
     - "KeyCloak"
     - "Cloudflare"
@@ -21,7 +22,7 @@
 - category: "Messaging & Data Store"
   items:
     - "Kafka"
-    - "JMS"
+    - "JMS (Tibco, IBM MQ)"
     - "SQS"
     - "MySQL, Postgres"
     - "DynamoDB, MongoDB"
@@ -35,6 +36,7 @@
     - "AWS (ECS, EKS, S3, IAM)"
     - "Jenkins"
     - "Helm"
+    - "Argo CD"
 - category: "Monitoring"
   items:
     - "ELK Stack"

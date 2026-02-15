@@ -3,34 +3,117 @@
   location: "Colombo, Sri Lanka"
   timeframe: "Jul 2024 - Oct 2025"
   summary: "Drove technical direction for Java and Spring Boot solutions within Wiley's Access & License Management (ALM) system."
-  highlights:
-    - "Drove the technical direction for Java, Spring Boot solutions within Wiley's mission-critical Access & License Management (ALM) system, the central IAM and licensing hub supporting millions of global users."
-    - "Mentored and guided a cross-functional team with 4 engineers through complex engineering challenges."
-    - "Conducted architectural design discussions for a new licensing model under architect supervision, driving decisions on scalability and efficiency, resulting in a standardized license management solution across Wiley products."
-    - "Streamlined E-Commerce parallel order processing system by introducing a cloud event validation framework and integrating Spring Reactive Streams, resulting in improved overall system throughput."
-    - "Resolved high-priority production incidents in time-sensitive environments, restoring access for millions of users."
+  stack:
+    - Java 21
+    - Spring Boot
+    - REST
+    - React
+    - Kafka
+    - Docker
+    - Kubernetes
+    - CI/CD
+    - AWS (ECS, EKS, S3)
+    - Spring Cloud
+    - Hibernate
+    - JUnit/Mockito
+    - Maven
+    - Git/GitHub
+    - Jenkins
+    - Drools
+    - SonarQube
+    - Dynatrace
+    - Grafana
+    - Contrast Security
+    - JIRA
+  resume_highlights:
+    - "Engineered high-performance Java 21 and Spring Boot solutions for Wiley’s critical Access & License Management (ALM) system, ensuring seamless access for millions of global users and licenses."
+    - "Architected an E-Commerce parallel order processing system leveraging Spring Reactive Streams and Kafka for asynchronous events, significantly improving throughput and reducing latency."
+    - "Developed a standardized, efficient licensing model featuring RESTful API interfaces and an event-driven backend, prioritizing high availability and scalability while collaborating with senior architects."
+    - "Resolved high-priority production incidents within strict SLAs by utilizing Splunk for distributed log analysis and debugging Docker/Kubernetes container environments."
+    - "Mentored a team of 4 engineers through complex challenges, improving team velocity and code quality, while driving major production releases using Elasticsearch and Kibana."
+  additional_highlights:
+    - "Engineered a Helm-based Proof of Concept to deploy multiple instances of the same service within a single environment, leveraging distinct environment variables to drive differentiated behaviors while automating the deployment workflow via ArgoCD."
 
 - role: "Senior Software Engineer"
   company: "Wiley (John Wiley & Sons, Inc.)"
   location: "Colombo, Sri Lanka"
   timeframe: "Jul 2022 - Jun 2024"
   summary: "Led design and modernization of Java and Spring Boot services for Wiley's ALM platform."
-  highlights:
-    - "Led the design and development of Java and Spring Boot solutions for Wiley's mission-critical Access & License Management (ALM) system."
-    - "Executed modernization of the Java ecosystem, upgrading microservices to JDK 21 and migrating Spring Boot from 2.x to 3.x, resulting in improved performance and maintainability."
+  stack:
+    - Java 17
+    - Spring Boot 3
+    - JDK 21
+    - REST
+    - React
+    - Kafka
+    - Docker
+    - AWS (ECS, RDS, S3)
+    - CI/CD
+    - Jenkins
+    - Spring Cloud
+    - Cloudflare
+    - Hibernate
+    - JUnit
+    - Mockito
+    - Maven
+    - Git
+    - GitHub
+    - Drools
+    - SonarQube
+    - Dynatrace
+    - Splunk
+    - Contrast Security
+    - JIRA
+  resume_highlights:
+    - "Executed modernization of the Java ecosystem, upgrading microservices to JDK 21 and migrating Spring Boot to 3.x, reducing technical debt and security vulnerabilities while managing Jenkins CI/CD pipelines."
     - "Led a cross-functional team of 4 engineers, mentoring them to deliver high-impact solutions."
-    - "Implemented a redundant license management system in collaboration with UK-based Wiley Online Library architects, impacting millions of licenses valued up to half a million dollars each while serving as subject matter expert."
-    - "Drove major production releases, resolving issues within production window to minimize disruption and ensure seamless access for millions of users and thousands of institutional customers."
+    - "Implemented a redundant license management system in collaboration with architects, impacting millions of licenses valued up to half a million dollars each while serving as subject matter expert."
+    - "Developed an interactive React and JavaScript frontend for the Admin dashboard, enabling efficient management of licenses."
+    - "Drove major production releases, utilizing Elasticsearch/Kibana to rapidly resolve issues within production windows, minimizing disruption and ensuring seamless access for millions of users."
+  additional_highlights:
+    - "Engineered a custom role-based access control (RBAC) system by aggregating Azure AD roles with client-specific permissions, mapping them into Keycloak ID and Access Tokens, and developing RESTful APIs for streamlined role administration."
+    - "Architected event-driven microservices communication leveraging Apache Kafka, facilitating decoupled interactions and enhancing system scalability and resilience across the architecture."
 
 - role: "Software Engineer"
   company: "Wiley (John Wiley & Sons, Inc.)"
   location: "Colombo, Sri Lanka"
   timeframe: "Apr 2021 - Jul 2022"
   summary: "Implemented OIDC/Keycloak integrations and major releases for Wiley's platform."
-  highlights:
-    - "Implemented solutions based on OIDC and Keycloak standards, driving integration with various enterprise IDPs."
-    - "Delivered a company-wide Microsoft Azure AD integration in collaboration with the architect and across teams, resolving client issues and improving authentication reliability for Wiley employees."
-    - "Drove major production releases which affected millions of users and thousands of customers on the Wiley platform."
+  stack:
+    - Java 8/11
+    - Spring Boot
+    - REST
+    - React
+    - Kafka
+    - AWS (RDS, EC2, S3)
+    - CI/CD
+    - Jenkins
+    - Spring Security
+    - Spring Cloud
+    - LDAP
+    - Active Directory (Azure AD)
+    - Red Hat SSO
+    - KeyCloak
+    - OAuth2
+    - OpenID Connect
+    - Cloudflare
+    - Hibernate
+    - JUnit
+    - Mockito
+    - Maven
+    - Git
+    - GitHub
+    - SonarQube
+    - Dynatrace
+    - Grafana
+    - Contrast Security
+    - JIRA
+  resume_highlights:
+    - "Developed solutions to improve Wiley’s ALM system, managing millions of global users’ access and identities using Java and Spring Boot, while enhancing the React/JavaScript frontend for user login and registration."
+    - "Implemented secure authentication solutions based on OIDC and OAuth2.0 standards in Keycloak, integrating seamlessly with various enterprise IDPs."
+    - "Delivered a company-wide Microsoft Azure AD integration in collaboration with architects, resolving client issues and improving authentication reliability for Wiley employees."
+  additional_highlights:
+    - "Drove major production releases by facilitating Change Advisory Board (CAB) meetings and communicating with senior stakeholders to ensure seamless platform updates for millions of users and thousands of institutional customers."
     - "Investigated instance statuses, anomalies, and performance with Dynatrace and worked on performance improvement on several Spring Boot applications deployed to Docker."
     - "Designed and enhanced the user login and registration front-end system using ReactJS and FreeMarker."
     - "Developed and presented at a Hackathon and Innovation Week on Keycloak access with face recognition, location-based database, fat JARs and thin JARs on Docker, and OpenCV image processing."
@@ -40,20 +123,48 @@
   location: "Colombo, Sri Lanka"
   timeframe: "Apr 2019 - Apr 2021"
   summary: "Developed Java and Spring Boot solutions for global education products."
-  highlights:
-    - "Developed Java, Spring Boot solutions on a cross-functional team delivering advanced educational products to the global education sector, impacting over 160 million users worldwide."
-    - "Integrated leading LMS applications including Moodle, Canvas, D2L Brightspace, and Blackboard, utilizing the LTI standard for seamless interoperability."
-    - "Resolved critical production issues, ensuring uninterrupted access to educational resources for millions of students and educators across various institutions."
-    - "Monitored applications during peak times using New Relic, Grafana, and Kibana."
+  stack:
+    - Java 8
+    - Spring Boot
+    - JUnit
+    - Mockito
+    - Maven
+    - BitBucket
+    - GitLab
+    - Jenkins
+    - SonarQube
+    - NewRelic
+    - Checkmarx
+    - JIRA
+  resume_highlights:
+    - "Developed Java and Spring Boot solutions on a cross-functional team delivering advanced educational products to the global education sector, impacting over 160 million users worldwide."
+    - "Integrated leading LMS applications including Moodle, Canvas, D2L Brightspace, and Blackboard utilizing the LTI Standard for seamless interoperability."
+    - "Resolved critical production issues, ensuring uninterrupted access for millions of users across various institutions."
+  additional_highlights:
+    - "Monitored applications during peak times using New Relic, Grafana, and Kibana, while actively investigating real time production issues and collaborating with the team to resolve them."
 
 - role: "Freelance Full Stack Developer"
   company: "LyricX"
   location: "Colombo, Sri Lanka"
   timeframe: "Nov 2018 - Apr 2019"
   summary: "Built a Java, Spring Boot, and Angular lyric viewer application with real-time sharing."
-  highlights:
-    - "Worked as a Java, Spring Boot, and Angular full-stack software developer on a song lyrics viewer application that supports sharing lyrics among a group of users in real time."
-    - "Focused on user experience and system design as a full stack developer."
+  stack:
+    - Java 8
+    - Spring Boot
+    - Angular
+    - Android
+    - Google Firebase
+    - AWS RDS
+    - REST
+    - Lucene
+    - Hibernate
+    - Maven
+    - Git
+    - Adobe XD
+  resume_highlights:
+    - "Architected and developed a collaborative, real-time song lyrics viewer using Java/Spring Boot for the backend and Angular/Android for the frontend, leveraging Google Firebase for real-time data synchronization and deployed on AWS, leading system design and UX improvements to deliver smooth, high-performance solutions."
+  additional_highlights:
+    - "Integrated a high-performance search engine leveraging Apache Lucene, enabling instantaneous, full-featured text search capabilities across songs, lyrics, artists, and albums."
     - "Created interactive UI and UX with Adobe XD and worked on ER diagrams and database designs."
     - "Conducted design discussions and reviews with the client."
 
@@ -62,7 +173,18 @@
   location: "Colombo, Sri Lanka"
   timeframe: "Jan 2017 - Jul 2017"
   summary: "Built Java and Angular features for a multi-tenant restaurant menu and order system as an intern."
-  highlights:
-    - "Worked on Java, Spring Boot, and Angular technologies on a multi-tenant restaurant menu and order managing system as a full-stack software engineering intern, learning ER diagrams, database designs, and system designs in a real-world environment."
+  stack:
+    - Java 8
+    - Spring Boot
+    - Hibernate
+    - AWS (RDS, S3, Elastic Beanstalk)
+    - Maven
+    - Angular
+    - Git
+    - Android
+    - Google Firebase
+  resume_highlights:
+    - "Engineered and deployed a multi-tenant order management system using Java, Spring Boot, Angular, and Android, overseeing the complete development lifecycle from design to deployment, while gaining hands-on experience in data modeling, database design, and system architecture to ensure a scalable and secure multi-tenant infrastructure."
+  additional_highlights:
     - "Developed an Android application to manage orders with QR codes, along with an Angular application for customers to place orders in real time."
     - "Gained experience using AWS RDS (MySQL) and Google Firebase Auth, deploying on AWS Elastic Beanstalk and AWS S3 for the SPA."
