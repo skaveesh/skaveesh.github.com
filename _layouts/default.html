@@ -109,12 +109,26 @@
             </div>
             <div class="work__details is-collapsed">
               {% if item.summary %}<p class="work__summary">{{ item.summary }}</p>{% endif %}
-              {% if item.highlights %}
+              {% if item.resume_highlights %}
                 <ul class="work__highlights">
-                  {% for bullet in item.highlights %}
+                  {% for bullet in item.resume_highlights %}
                     <li>{{ bullet }}</li>
                   {% endfor %}
                 </ul>
+              {% endif %}
+              {% if item.additional_highlights %}
+                <ul class="work__highlights">
+                  {% for bullet in item.additional_highlights %}
+                    <li>{{ bullet }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if item.stack %}
+              <div class="work__stack">
+                {% for tech in item.stack %}
+                  <span class="pill">{{ tech }}</span>
+                {% endfor %}
+              </div>
               {% endif %}
             </div>
             <button class="work__toggle btn__spacing" type="button">See more...</button>
@@ -246,23 +260,72 @@
     })();
 
     (() => {
+      const COLLAPSED_HEIGHT = 140;
       const items = document.querySelectorAll('.work__item');
+
       items.forEach((item) => {
         const details = item.querySelector('.work__details');
         const toggle = item.querySelector('.work__toggle');
         if (!details || !toggle) return;
 
-        const setState = (expanded) => {
-          details.classList.toggle('is-collapsed', !expanded);
-          toggle.textContent = expanded ? 'See less' : 'See more...';
-          toggle.setAttribute('aria-expanded', expanded);
+        const applyHeight = (heightPx) => {
+          details.style.maxHeight = `${heightPx}px`;
         };
 
-        setState(false);
+        const forceReflow = () => {
+          // Reading layout forces the browser to flush pending style changes
+          // eslint-disable-next-line no-unused-expressions
+          details.offsetHeight;
+        };
+
+        const expand = () => {
+          const start = details.getBoundingClientRect().height || COLLAPSED_HEIGHT;
+          applyHeight(start);
+          details.classList.remove('is-collapsed');
+          toggle.textContent = 'See less';
+          toggle.setAttribute('aria-expanded', 'true');
+
+          requestAnimationFrame(() => {
+            applyHeight(details.scrollHeight);
+          });
+        };
+
+        const collapse = () => {
+          // If previously expanded maxHeight may be 'none' - reset to current height to allow transition
+          applyHeight(details.scrollHeight);
+          forceReflow();
+          details.classList.add('is-collapsed');
+          toggle.textContent = 'See more...';
+          toggle.setAttribute('aria-expanded', 'false');
+
+          requestAnimationFrame(() => {
+            applyHeight(COLLAPSED_HEIGHT);
+          });
+        };
+
+        // After expanding, remove the explicit max-height so content can grow naturally
+        details.addEventListener('transitionend', (event) => {
+          if (event.propertyName !== 'max-height') return;
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          if (expanded) {
+            details.style.maxHeight = 'none';
+          } else {
+            applyHeight(COLLAPSED_HEIGHT);
+          }
+        });
+
+        // Initialize in collapsed state
+        applyHeight(COLLAPSED_HEIGHT);
+        details.classList.add('is-collapsed');
+        toggle.setAttribute('aria-expanded', 'false');
 
         toggle.addEventListener('click', () => {
-          const isCollapsed = details.classList.contains('is-collapsed');
-          setState(isCollapsed);
+          const expanded = toggle.getAttribute('aria-expanded') === 'true';
+          if (expanded) {
+            collapse();
+          } else {
+            expand();
+          }
         });
       });
     })();

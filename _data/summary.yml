@@ -13,6 +13,8 @@
     - Spring Boot
     - Kafka
     - AWS
+    - React
+    - Docker
   ctas:
     - label: "Download Resume"
       href: "/assets/resume/Resume_Samintha_Kaveesh_Senior_Software_Eng.pdf"
